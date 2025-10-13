@@ -1,0 +1,134 @@
+html,
+body,
+p {
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+body {
+    background-color: #1e1e1e;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-family: sans-serif;
+}
+
+#content {
+    grid-column: 2 / 3;
+}
+
+#search {
+    margin-top: 100px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: row;
+}
+
+#searchQuery {
+    flex-grow: 2;
+    border-radius: 4px;
+    border: transparent;
+    font-size: x-large;
+    padding-right: 50px;
+}
+
+#searchQuery:focus-visible {
+    outline: none;
+}
+
+#submitQuery {
+    margin-left: -50px;
+    font-size: x-large;
+    border-radius: 0 4px 4px 0;
+    border: transparent;
+    background-color: #1F51FF;
+    color: white;
+}
+
+#submitQuery:focus-visible {
+    outline: none;
+}
+
+#submitQuery:hover {
+    cursor: pointer;
+    background-color: #5C7FFF;
+}
+
+#currentWeather {
+    display: grid;
+}
+
+#currentTitle {
+    display: flex;
+    justify-content: space-between;
+}
+
+#currentWeatherIcon svg {
+    height: 150px;
+    width: 150px;
+}
+
+#currentTempContainer {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+}
+
+#tempWrapper {
+    padding: 12px 0;
+}
+
+#currentTemp {
+    font-size: 40px;
+}
+
+.auxData {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid white;
+}
+
+#currentForecastContainer {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+#currentTempFeelsLike,
+#currentWeatherDesc {
+    font-size: 18px;
+}
+
+.dailyWeather {
+    display: grid;
+    grid-row-gap: 10px;
+}
+
+.partWeather {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+}
+
+.partWeather:not(:last-child){
+    border-right: 1px solid white;
+}
+
+.partWeatherTitle {
+    grid-row: 1 / 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    font-size: 20px;
+}
+
+.partWeatherContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dailyWeatherTitle {
+    justify-self: center;
+    font-size: 25px;
+}
