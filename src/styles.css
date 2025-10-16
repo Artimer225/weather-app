@@ -28,7 +28,7 @@ body {
     flex-grow: 2;
     border-radius: 4px;
     border: transparent;
-    font-size: x-large;
+    font-size: xx-large;
     padding-right: 50px;
 }
 
@@ -38,11 +38,14 @@ body {
 
 #submitQuery {
     margin-left: -50px;
-    font-size: x-large;
     border-radius: 0 4px 4px 0;
     border: transparent;
-    background-color: #1F51FF;
-    color: white;
+    background-color: white;
+}
+
+#submitQuery svg {
+    height: 50px;
+    width: 50px;
 }
 
 #submitQuery:focus-visible {
@@ -51,7 +54,6 @@ body {
 
 #submitQuery:hover {
     cursor: pointer;
-    background-color: #5C7FFF;
 }
 
 #currentWeather {
@@ -95,7 +97,8 @@ body {
     gap: 10px;
 }
 
-#currentTempFeelsLike,
+#currentTitle,
+#currentTempFeelsLikeContainer,
 #currentWeatherDesc {
     font-size: 18px;
 }
@@ -174,3 +177,31 @@ body {
 .hidden {
     display: none;
 }
+
+#loaderContainer {
+    margin-top: 120px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #FFF;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+

@@ -1,8 +1,6 @@
 import './styles.css';
 
 const content = document.querySelector('#content')
-const place = document.querySelector('#place');
-const searchContainer = document.querySelector('#search');
 const searchInput = document.querySelector('#searchQuery')
 const submitButton = document.querySelector('#submitQuery');
 const apiKey = '9Y29YCLAH2WBFDLBHDA6AX9PM'
@@ -16,10 +14,20 @@ const nextWeather = document.createElement('div');
 nextWeather.id = 'nextWeather';
 content.appendChild(nextWeather)
 
+const loaderContainer = document.createElement('div');
+loaderContainer.id = 'loaderContainer'
+const loader = document.createElement('span')
+loader.className = 'loader'
+loaderContainer.appendChild(loader)
+content.appendChild(loaderContainer)
+
 // i've got to make it into proper initPage, instead of having several funcs
 const appendCurrentWeather = () => {
-    // const currentWeather = document.createElement('div');
-    // currentWeather.id = 'currentWeather';
+    if (currentWeather.hasChildNodes()) {
+        while (currentWeather.hasChildNodes()) {
+            currentWeather.removeChild(currentWeather.lastChild)
+        }
+    }
 
     const currentTitleContainer = document.createElement('div')
     currentTitleContainer.id = 'currentTitle'
@@ -142,7 +150,10 @@ async function getDailyWeather(city) {
     const url =  `https://weather.visualcrossing.com/VisualCrossingWebServices` +
         `/rest/services/timeline/${city}?unitGroup=metric&key=${apiKey}&contentType=json`
     try {
-        const weather = await fetch(url);
+        const weather = await fetch(url)
+        currentWeather.style.display = 'grid'
+        nextWeather.style.display = 'flex'
+        loaderContainer.style.display = 'none'
         return await weather.json();
     } catch (error) {
         throw new Error(`Response status: ${error.status}`)
@@ -343,7 +354,6 @@ const appendDailyWeather = (nextWeather) => {
     eveningTitle.innerText = 'Evening'
     eveningWeather.appendChild(eveningTitle)
     appendPartWeather(eveningWeather)
-
     const nightWeather = document.createElement('div');
     nightWeather.className = 'partWeather';
     const nightTitle = document.createElement('p');
@@ -359,8 +369,6 @@ const appendDailyWeather = (nextWeather) => {
     nextWeather.appendChild(currentDay)
 };
 
-
-
 class hourWeather {
     constructor(JSON) {
         this.icon = JSON.icon
@@ -372,13 +380,17 @@ class hourWeather {
 }
 
 const createNextWeather3Days = (weatherJSON) => {
+    if (nextWeather.hasChildNodes()) {
+        while (nextWeather.hasChildNodes()) {
+            nextWeather.removeChild(nextWeather.lastChild)
+        }
+    }
     const weatherDays = weatherJSON.days;
     for (let i = 0; i < 3; i++) {
         appendDailyWeather(nextWeather)
         createNextWeather(weatherDays[i])
     }
 }
-
 const createNextWeather = (weatherDayJSON) => {
     const currentDay = weatherDayJSON
     const weatherHours = [5, 11, 17, 23];
@@ -408,8 +420,14 @@ const createNextWeather = (weatherDayJSON) => {
         precipitationCheck(weatherPrecip, weather.precip)
     }
 }
-
-
+const loadIcon = async (element, iconName) => {
+  try {
+    const mod = await import(`./icons/${iconName}.svg`);
+    element.innerHTML = mod.default || mod;
+  } catch (err) {
+    console.error('Failed to load icon:', err);
+  }
+}
 const createWeather = (weatherJSON) => {
     appendCurrentWeather()
     console.log(weatherJSON)
@@ -440,6 +458,10 @@ const createWeather = (weatherJSON) => {
 }
 
 submitButton.addEventListener('click', async (e) => {
+    e.preventDefault()
+    loaderContainer.style.display = 'flex'
+    currentWeather.style.display = 'none'
+    nextWeather.style.display = 'none'
     const cityName = searchInput.value.trim();
     if (!cityName) {
         console.log('Enter valid city name')
@@ -462,15 +484,3 @@ content.addEventListener('click', e => {
         toggleTemp(e, 'F')
     }
 })
-
-const loadIcon = async (element, iconName) => {
-  try {
-    const mod = await import(/* webpackMode: "eager" */ `./icons/${iconName}.svg`);
-    element.innerHTML = mod.default || mod;
-  } catch (err) {
-    console.error('Failed to load icon:', err);
-  }
-}
-
-
-
