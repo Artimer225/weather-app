@@ -64,20 +64,21 @@ body {
 }
 
 #currentWeatherIcon svg {
-    height: 150px;
-    width: 150px;
+    height: 140px;
+    width: 140px;
 }
 
 #currentTempContainer {
     display: grid;
-    grid-template-columns: 1fr 0.8fr;
+    grid-template-columns: 1fr 0.6fr;
 }
 
 #tempWrapper {
     padding: 12px 0;
 }
 
-#currentTemp {
+#currentTempC,
+#currentTempF {
     font-size: 40px;
 }
 
@@ -106,8 +107,13 @@ body {
 
 .partWeather {
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 82px 1fr;
     gap: 10px;
+}
+
+.partWeatherIcon svg {
+    height: 80px;
+    width: 80px;
 }
 
 .partWeather:not(:last-child){
@@ -131,4 +137,40 @@ body {
 .dailyWeatherTitle {
     justify-self: center;
     font-size: 25px;
+}
+
+#nextWeather {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+#currentTempActual {
+    display: flex;
+    align-items: flex-start;
+}
+
+
+#tempSignsContainer {
+    display: flex;
+    gap: 5px;
+}
+
+#tempC {
+    border-right: 1px solid white;
+    padding-right: 5px;
+}
+
+.inactive {
+    color: grey;
+    cursor: pointer;
+}
+
+.active {
+    color: white;
+    cursor: auto;
+}
+
+.hidden {
+    display: none;
 }

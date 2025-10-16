@@ -1,27 +1,25 @@
 import './styles.css';
 
 const content = document.querySelector('#content')
+const place = document.querySelector('#place');
 const searchContainer = document.querySelector('#search');
 const searchInput = document.querySelector('#searchQuery')
 const submitButton = document.querySelector('#submitQuery');
-const retrieveButton = document.querySelector('#retrieveQuery')
-
 const apiKey = '9Y29YCLAH2WBFDLBHDA6AX9PM'
 
-async function getDailyWeather(city) {
-    const url =  `https://weather.visualcrossing.com/VisualCrossingWebServices` +
-        `/rest/services/timeline/${city}?unitGroup=metric&key=${apiKey}&contentType=json`
-    try {
-        const weather = await fetch(url);
-        return await weather.json();
-    } catch (error) {
-        throw new Error(`Response status: ${error.status}`)
-    }
-}
 
-const appendCurrentWeather = (container) => {
-    const currentWeather = document.createElement('div');
-    currentWeather.id = 'currentWeather';
+const currentWeather = document.createElement('div');
+currentWeather.id = 'currentWeather';
+content.appendChild(currentWeather)
+
+const nextWeather = document.createElement('div');
+nextWeather.id = 'nextWeather';
+content.appendChild(nextWeather)
+
+// i've got to make it into proper initPage, instead of having several funcs
+const appendCurrentWeather = () => {
+    // const currentWeather = document.createElement('div');
+    // currentWeather.id = 'currentWeather';
 
     const currentTitleContainer = document.createElement('div')
     currentTitleContainer.id = 'currentTitle'
@@ -41,11 +39,49 @@ const appendCurrentWeather = (container) => {
     const currentWeatherIcon = document.createElement('div')
     const currentMainData = document.createElement('div')
     currentMainData.id = 'currentMainData';
-    const currentTemp = document.createElement('p')
-    const currentTempFeelsLike = document.createElement('p')
+    const currentTempActual = document.createElement('div');
+    currentTempActual.id = 'currentTempActual'
+    const currentTempC = document.createElement('p')
+    const currentTempF = document.createElement('p')
+    const currentTempFeelsLikeContainer = document.createElement('div');
+    currentTempFeelsLikeContainer.id = 'currentTempFeelsLikeContainer';
+    const feelsLikeC = document.createElement('span')
+    feelsLikeC.id = 'feelsLikeC'
+    const feelsLikeF = document.createElement('span')
+    feelsLikeF.id = 'feelsLikeF'
+    feelsLikeF.classList.add('hidden')
+    const feelsLikeText = document.createElement('p')
+    feelsLikeText.innerText = 'Feels like '
+    feelsLikeText.appendChild(feelsLikeC)
+    feelsLikeText.appendChild(feelsLikeF)
+    currentTempFeelsLikeContainer.appendChild(feelsLikeText)
     const currentWeatherDesc = document.createElement('p')
-    currentMainData.appendChild(currentTemp);
-    currentMainData.appendChild(currentTempFeelsLike);
+
+    const tempContainer = document.createElement('div');
+    tempContainer.id = 'tempContainer'
+    tempContainer.appendChild(currentTempC)
+    tempContainer.appendChild(currentTempF)
+
+    const tempSignsContainer = document.createElement('div');
+    tempSignsContainer.id = 'tempSignsContainer'
+
+    const tempC = document.createElement('span');
+    tempC.id = 'tempC';
+    tempC.className = 'active'
+    tempC.innerText = '°C'
+    const tempF = document.createElement('span');
+    tempF.id = 'tempF';
+    tempF.className = 'inactive'
+    tempF.innerText = '°F'
+
+    tempSignsContainer.appendChild(tempC)
+    tempSignsContainer.appendChild(tempF)
+
+    currentTempActual.appendChild(tempContainer)
+    currentTempActual.appendChild(tempSignsContainer)
+
+    currentMainData.appendChild(currentTempActual);
+    currentMainData.appendChild(currentTempFeelsLikeContainer);
     currentMainData.appendChild(currentWeatherDesc);
 
     const currentAuxData = document.createElement('div');
@@ -90,8 +126,9 @@ const appendCurrentWeather = (container) => {
     currentTempContainer.appendChild(currentAuxData)
 
     currentWeatherIcon.id = 'currentWeatherIcon'
-    currentTemp.id = 'currentTemp'
-    currentTempFeelsLike.id = 'currentTempFeelsLike'
+    currentTempC.id = 'currentTempC'
+    currentTempF.id = 'currentTempF'
+    currentTempF.classList.add('hidden')
     currentWeatherDesc.id = 'currentWeatherDesc'
     currentWind.id = 'currentWind'
     currentPrecipProb.id = 'currentPrecipProb'
@@ -99,12 +136,18 @@ const appendCurrentWeather = (container) => {
     currentWeather.appendChild(currentTitleContainer)
     currentWeather.appendChild(currentTempContainer)
 
-    container.appendChild(currentWeather)
 }
-appendCurrentWeather(content)
 
-const nextWeather = document.createElement('div');
-nextWeather.id = 'nextWeather';
+async function getDailyWeather(city) {
+    const url =  `https://weather.visualcrossing.com/VisualCrossingWebServices` +
+        `/rest/services/timeline/${city}?unitGroup=metric&key=${apiKey}&contentType=json`
+    try {
+        const weather = await fetch(url);
+        return await weather.json();
+    } catch (error) {
+        throw new Error(`Response status: ${error.status}`)
+    }
+}
 
 const conditionsCheck = (el, weatherCond) => {
     if (weatherCond.split(', ').length === 2) {
@@ -117,19 +160,23 @@ const conditionsCheck = (el, weatherCond) => {
 }
 
 // check if feelslike temp is similar to the real temp; if so, return only the temp
-const temperatureCheck = (el, weatherTemp) => {
-    const temp = weatherTemp[0];
-    const feelslike = weatherTemp[1];
+const temperatureCheck = (container, weatherTemp) => {
+    const temp = Math.round(weatherTemp[0]);
+    const feelslike = Math.round(weatherTemp[1]);
     let dif = temp - feelslike
+    const tempC = container.firstElementChild;
+    const tempF = container.lastElementChild;
     if (dif > 1) {
-        el.innerText = `${temp} (${feelslike})°C`
+        tempC.innerText = `${temp} (${feelslike})°`
+        tempF.innerText = `${tempConvert(temp)} (${tempConvert(feelslike)})°`
     } else {
-        el.innerText = `${temp}°C`
+        tempC.innerText = `${temp}°`
+        tempF.innerText = `${tempConvert(temp)}°`
     }
 }
 
 const gustsCheck = (el, weatherGusts) => {
-    return weatherGusts ? el.innerText = `${weatherGusts} m/s` : el.innerText = 'None'
+    return weatherGusts ? el.innerText = `${round(weatherGusts)} m/s` : el.innerText = 'None'
 }
 
 const precipitationCheck = (el, weatherPrecip) => {
@@ -139,7 +186,7 @@ const precipitationCheck = (el, weatherPrecip) => {
     el.innerText = `${precip} mm | ${precipprob}%`
 }
 
-const dateTransform = (el, datetime) => {
+const dateConvert = (el, datetime) => {
     const dayName = [
         'Sunday',
         'Monday',
@@ -170,6 +217,66 @@ const dateTransform = (el, datetime) => {
     el.innerText = `${dayName[day]} ${date.getDate()} ${monthNames[month]}`
 }
 
+const timeConvert = (el, time) => {
+    const time12hr = new Date('1991-01-01T' + time + 'Z')
+        .toLocaleString('en-US',
+            {timeZone:'UTC',hour12:true,hour:'numeric',minute:'numeric'}
+        );
+    el.innerText = time12hr
+}
+
+const toggleTemp = (e, unit) => {
+    const currentTempC = document.querySelector('#currentTempC')
+    const currentTempF = document.querySelector('#currentTempF')
+    const feelsLikeC = document.querySelector('#feelsLikeC')
+    const feelsLikeF = document.querySelector('#feelsLikeF')
+
+    const tempF = document.querySelector('#tempF')
+    const tempC = document.querySelector('#tempC')
+
+    if (unit === 'C' && tempF.className ==='active') {
+        tempF.classList.remove('active');
+        tempF.classList.add('inactive')
+        tempC.classList.remove('inactive')
+        tempC.classList.add('active')
+        currentTempF.classList.add('hidden');
+        currentTempC.classList.remove('hidden');
+        feelsLikeC.classList.remove('hidden')
+        feelsLikeF.classList.add('hidden');
+
+        const tempCElements = document.querySelectorAll('.tempC')
+        tempCElements.forEach((el) => {el.classList.remove('hidden')})
+
+        const tempFElements = document.querySelectorAll('.tempF');
+        tempFElements.forEach((el) => {el.classList.add('hidden')})
+    }
+
+    if (unit === 'F' && tempC.className ==='active') {
+        tempC.classList.remove('active');
+        tempC.classList.add('inactive')
+        tempF.classList.remove('inactive')
+        tempF.classList.add('active')
+        currentTempC.classList.add('hidden');
+        currentTempF.classList.remove('hidden');
+        feelsLikeC.classList.add('hidden')
+        feelsLikeF.classList.remove('hidden');
+
+        const tempCElements = document.querySelectorAll('.tempC')
+        tempCElements.forEach((el) => {el.classList.add('hidden')})
+
+        const tempFElements = document.querySelectorAll('.tempF');
+        tempFElements.forEach((el) => {el.classList.remove('hidden')})
+    }
+}
+
+const round = (num) => {
+    return Math.round(num)
+}
+
+const tempConvert = (temp) => {
+    return Math.round((temp * 9 / 5) + 32);
+}
+
 const appendPartWeather = (partWeatherContainer) => {
     const partWeatherIcon = document.createElement('div');
     partWeatherIcon.className = 'partWeatherIcon';
@@ -180,8 +287,13 @@ const appendPartWeather = (partWeatherContainer) => {
     const weatherCond = document.createElement('p');
     weatherCond.className = 'partWeatherText';
 
-    const weatherTemp = document.createElement('p');
-    weatherTemp.className = 'partWeatherText';
+    const weatherTempContainer = document.createElement('div');
+    const weatherTempC = document.createElement('p');
+    weatherTempC.classList.add('partWeatherText', 'tempC');
+    const weatherTempF = document.createElement('p');
+    weatherTempF.classList.add('partWeatherText', 'tempF', 'hidden');
+    weatherTempContainer.appendChild(weatherTempC)
+    weatherTempContainer.appendChild(weatherTempF)
 
     const weatherWind = document.createElement('p');
     weatherWind.className = 'partWeatherText';
@@ -190,14 +302,13 @@ const appendPartWeather = (partWeatherContainer) => {
     weatherPrecip.className = 'partWeatherText';
 
     partWeatherDesc.appendChild(weatherCond)
-    partWeatherDesc.appendChild(weatherTemp)
+    partWeatherDesc.appendChild(weatherTempContainer)
     partWeatherDesc.appendChild(weatherWind)
     partWeatherDesc.appendChild(weatherPrecip)
 
     partWeatherContainer.appendChild(partWeatherIcon)
     partWeatherContainer.appendChild(partWeatherDesc)
 }
-
 const appendDailyWeather = (nextWeather) => {
     const currentDay = document.createElement('div');
     currentDay.className = 'dailyWeather';
@@ -247,8 +358,8 @@ const appendDailyWeather = (nextWeather) => {
     partWeatherContainer.appendChild(nightWeather)
     nextWeather.appendChild(currentDay)
 };
-content.appendChild(nextWeather)
-appendDailyWeather(nextWeather)
+
+
 
 class hourWeather {
     constructor(JSON) {
@@ -261,61 +372,71 @@ class hourWeather {
 }
 
 const createNextWeather3Days = (weatherJSON) => {
-
+    const weatherDays = weatherJSON.days;
+    for (let i = 0; i < 3; i++) {
+        appendDailyWeather(nextWeather)
+        createNextWeather(weatherDays[i])
+    }
 }
 
-const createNextWeather = (weatherJSON) => {
-    const weatherDays = weatherJSON.days;
-    const currentDay = weatherDays[0];
+const createNextWeather = (weatherDayJSON) => {
+    const currentDay = weatherDayJSON
     const weatherHours = [5, 11, 17, 23];
     const partWeatherArr = []
     for (let hour of weatherHours) {
         const partWeather = new hourWeather(currentDay.hours[hour])
         partWeatherArr.push(partWeather)
     }
-    const parentContainer = document.querySelector('.dailyWeather')
+    // const parentContainer = document.querySelector('.dailyWeather')
+    const parentContainer = nextWeather.lastElementChild
     const containerTitle = parentContainer.firstElementChild
-    dateTransform(containerTitle, currentDay.datetime)
+    dateConvert(containerTitle, currentDay.datetime)
     const currentDayWeather = parentContainer.lastElementChild
-    // console.log(currentDayWeather.closest('.dailyWeatherTitle'))
     for (let i = 0; i < 4; i++) {
         const el = currentDayWeather.children[i]
         const weather = partWeatherArr[i]
         loadIcon(el.children[1], weather.icon);
         let [
             weatherCond,
-            weatherTemp,
+            weatherTempContainer,
             weatherWind,
             weatherPrecip
             ] = el.lastElementChild.children
         weatherCond.innerText = weather.cond
-        temperatureCheck(weatherTemp, weather.temp)
-        weatherWind.innerText = `${weather.wind} m/s`
+        temperatureCheck(weatherTempContainer, weather.temp)
+        weatherWind.innerText = `${round(weather.wind)} m/s`
         precipitationCheck(weatherPrecip, weather.precip)
     }
 }
 
+
 const createWeather = (weatherJSON) => {
+    appendCurrentWeather()
     console.log(weatherJSON)
     const currentConditions = weatherJSON.currentConditions
     const currentTime = document.querySelector('#currentTime')
-    const currentTemp = document.querySelector('#currentTemp')
+    const currentTempC = document.querySelector('#currentTempC')
+    const currentTempF = document.querySelector('#currentTempF')
     const currentWeatherIcon = document.querySelector('#currentWeatherIcon')
-    const currentTempFeelsLike = document.querySelector('#currentTempFeelsLike')
+    const feelsLikeC = document.querySelector('#feelsLikeC')
+    const feelsLikeF = document.querySelector('#feelsLikeF');
     const currentWeatherDesc = document.querySelector('#currentWeatherDesc')
     const currentWind = document.querySelector('#currentWind')
     const currentWindGust = document.querySelector('#currentWindGust')
     const currentPrecipProb = document.querySelector('#currentPrecipProb')
 
-    currentTime.innerText = `${currentConditions.datetime}`
-    currentTemp.innerText = `${currentConditions.temp}°C | °F`
+    timeConvert(currentTime, currentConditions.datetime)
+    currentTempC.innerText = `${round(currentConditions.temp)}`
+    currentTempF.innerText = tempConvert(currentConditions.temp)
     loadIcon(currentWeatherIcon, currentConditions.icon)
-    currentTempFeelsLike.innerText = `Feels like ${currentConditions.feelslike}°C`
+    feelsLikeC.innerText = `${round(currentConditions.feelslike)}°`
+    feelsLikeF.innerText = `${tempConvert(currentConditions.feelslike)}°`
     conditionsCheck(currentWeatherDesc, currentConditions.conditions)
-    currentWind.innerText = `${currentConditions.windspeed} m/s`
+    currentWind.innerText = `${round(currentConditions.windspeed)} m/s`
     gustsCheck(currentWindGust, currentConditions.windgust)
     precipitationCheck(currentPrecipProb, [currentConditions.precip, currentConditions.precipprob])
-    createNextWeather(weatherJSON)
+
+    createNextWeather3Days(weatherJSON)
 }
 
 submitButton.addEventListener('click', async (e) => {
@@ -330,6 +451,15 @@ submitButton.addEventListener('click', async (e) => {
         createWeather(weatherJSON)
     } catch (error) {
         throw new Error(`Something went wrong... ${error}`)
+    }
+})
+
+content.addEventListener('click', e => {
+    if (e.target.closest('#tempC')) {
+        toggleTemp(e, 'C')
+    }
+    if (e.target.closest('#tempF')) {
+        toggleTemp(e, 'F')
     }
 })
 
