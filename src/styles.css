@@ -1,207 +1,205 @@
 html,
 body,
 p {
-    margin: 0;
-    padding: 0;
-    color: white;
+  margin: 0;
+  padding: 0;
+  color: white;
 }
 
 body {
-    background-color: #1e1e1e;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    font-family: sans-serif;
+  background-color: #1e1e1e;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-family: sans-serif;
 }
 
 #content {
-    grid-column: 2 / 3;
+  grid-column: 2 / 3;
 }
 
 #search {
-    margin-top: 100px;
-    margin-bottom: 25px;
-    display: flex;
-    flex-direction: row;
+  margin-top: 100px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: row;
 }
 
 #searchQuery {
-    flex-grow: 2;
-    border-radius: 4px;
-    border: transparent;
-    font-size: xx-large;
-    padding-right: 50px;
+  flex-grow: 2;
+  border-radius: 4px;
+  border: transparent;
+  font-size: xx-large;
+  padding-right: 50px;
 }
 
 #searchQuery:focus-visible {
-    outline: none;
+  outline: none;
 }
 
 #submitQuery {
-    margin-left: -50px;
-    border-radius: 0 4px 4px 0;
-    border: transparent;
-    background-color: white;
+  margin-left: -50px;
+  border-radius: 0 4px 4px 0;
+  border: transparent;
+  background-color: white;
 }
 
 #submitQuery svg {
-    height: 50px;
-    width: 50px;
+  height: 50px;
+  width: 50px;
 }
 
 #submitQuery:focus-visible {
-    outline: none;
+  outline: none;
 }
 
 #submitQuery:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 #currentWeather {
-    display: grid;
+  display: grid;
 }
 
 #currentTitle {
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 }
 
 #currentWeatherIcon svg {
-    height: 140px;
-    width: 140px;
+  height: 140px;
+  width: 140px;
 }
 
 #currentTempContainer {
-    display: grid;
-    grid-template-columns: 1fr 0.6fr;
+  display: grid;
+  grid-template-columns: 1fr 0.6fr;
 }
 
 #tempWrapper {
-    padding: 12px 0;
+  padding: 12px 0;
 }
 
 #currentTempC,
 #currentTempF {
-    font-size: 40px;
+  font-size: 40px;
 }
 
 .auxData {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid white;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid white;
 }
 
 #currentForecastContainer {
-    align-items: center;
-    display: flex;
-    gap: 10px;
+  align-items: center;
+  display: flex;
+  gap: 10px;
 }
 
 #currentTitle,
 #currentTempFeelsLikeContainer,
 #currentWeatherDesc {
-    font-size: 18px;
+  font-size: 18px;
 }
 
 .dailyWeather {
-    display: grid;
-    grid-row-gap: 10px;
+  display: grid;
+  grid-row-gap: 10px;
 }
 
 .partWeather {
-    display: grid;
-    grid-template-columns: 82px 1fr;
-    gap: 10px;
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 10px;
 }
 
 .partWeatherIcon svg {
-    height: 80px;
-    width: 80px;
+  height: 80px;
+  width: 80px;
 }
 
-.partWeather:not(:last-child){
-    border-right: 1px solid white;
+.partWeather:not(:last-child) {
+  border-right: 1px solid white;
 }
 
 .partWeatherTitle {
-    grid-row: 1 / 2;
-    grid-column: 1 / -1;
-    justify-self: center;
-    font-size: 20px;
+  grid-row: 1 / 2;
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-size: 20px;
 }
 
 .partWeatherContainer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    justify-content: space-between;
-    align-items: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-content: space-between;
+  align-items: center;
 }
 
 .dailyWeatherTitle {
-    justify-self: center;
-    font-size: 25px;
+  justify-self: center;
+  font-size: 25px;
 }
 
 #nextWeather {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
 #currentTempActual {
-    display: flex;
-    align-items: flex-start;
+  display: flex;
+  align-items: flex-start;
 }
 
-
 #tempSignsContainer {
-    display: flex;
-    gap: 5px;
+  display: flex;
+  gap: 5px;
 }
 
 #tempC {
-    border-right: 1px solid white;
-    padding-right: 5px;
+  border-right: 1px solid white;
+  padding-right: 5px;
 }
 
 .inactive {
-    color: grey;
-    cursor: pointer;
+  color: grey;
+  cursor: pointer;
 }
 
 .active {
-    color: white;
-    cursor: auto;
+  color: white;
+  cursor: auto;
 }
 
 .hidden {
-    display: none;
+  display: none;
 }
 
 #loaderContainer {
-    margin-top: 120px;
-    display: none;
-    justify-content: center;
-    align-items: center;
+  margin-top: 120px;
+  display: none;
+  justify-content: center;
+  align-items: center;
 }
 
 .loader {
-    width: 48px;
-    height: 48px;
-    border: 5px solid #FFF;
-    border-bottom-color: transparent;
-    border-radius: 50%;
-    display: inline-block;
-    box-sizing: border-box;
-    animation: rotation 1s linear infinite;
-    }
-
-    @keyframes rotation {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+  width: 48px;
+  height: 48px;
+  border: 5px solid #fff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
 }
 
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
